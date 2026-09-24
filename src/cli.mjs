@@ -1,0 +1,3 @@
+const TYPES = { feat: 'Features', fix: 'Fixes', perf: 'Performance', docs: 'Documentation', chore: 'Maintenance' };
+export function generateNotes(lines) { const groups = new Map(); for (const line of lines.split(/\r?\n/).filter(Boolean)) { const match = line.match(/^[0-9a-f]+\s+([a-z]+)(?:\([^)]*\))?:\s+(.+)$/i); if (!match) continue; const section = TYPES[match[1].toLowerCase()] ?? 'Other'; groups.set(section, [...(groups.get(section) ?? []), match[2]]); } return [...groups.entries()].map(([section, items]) => `## ${section}\n${items.map((item) => `- ${item}`).join('\n')}`).join('\n\n'); }
+if (import.meta.url === `file://${process.argv[1]}`) { const fs = await import('node:fs/promises'); process.stdout.write(generateNotes(await fs.readFile(0, 'utf8')) + '\n'); }

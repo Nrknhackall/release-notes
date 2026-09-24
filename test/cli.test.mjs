@@ -1,0 +1,2 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { generateNotes } from '../src/cli.mjs';
+test('groups conventional commit subjects into release sections', () => assert.equal(generateNotes('a1b2 feat: add search\nc3d4 fix(api): handle timeout\ne5f6 chore: update lockfile'), '## Features\n- add search\n\n## Fixes\n- handle timeout\n\n## Maintenance\n- update lockfile'));
